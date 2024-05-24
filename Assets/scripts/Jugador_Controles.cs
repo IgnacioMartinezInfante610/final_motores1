@@ -9,13 +9,17 @@ public class Jugador_Controles : MonoBehaviour
     public GameObject bala;
     [SerializeField] private float distanciaDesdeCamara;
     public Transform puntaArma;
-
     public contadorbalas contadorBalas;
 
+    // Añadir referencia al AudioSource
+    private AudioSource footstepAudioSource;
 
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
+
+        // Obtener el componente AudioSource del jugador
+        footstepAudioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -32,7 +36,21 @@ public class Jugador_Controles : MonoBehaviour
         movimientoAdelanteAtras *= Time.deltaTime;
         movimientoCostados *= Time.deltaTime;
 
-        transform.Translate(movimientoCostados, 0, movimientoAdelanteAtras);
+        Vector3 movimiento = new Vector3(movimientoCostados, 0, movimientoAdelanteAtras);
+
+        transform.Translate(movimiento);
+
+        // Verificar si el jugador se está moviendo
+        if (movimiento.magnitude > 0 && !footstepAudioSource.isPlaying)
+        {
+            // Reproducir el audio de los pasos
+            footstepAudioSource.Play();
+        }
+        else if (movimiento.magnitude == 0 && footstepAudioSource.isPlaying)
+        {
+            // Detener el audio de los pasos
+            footstepAudioSource.Stop();
+        }
     }
 
     void CheckInput()
@@ -46,36 +64,37 @@ public class Jugador_Controles : MonoBehaviour
             DispararRayo();
         }
     }
+
     void DispararRayo()
     {
         // Verifica si tienes balas antes de disparar.
-    if (contadorBalas != null && contadorBalas.contarbalas > 0)
-    {
-        Vector3 puntoDeDisparo = puntaArma.position;
-
-        Ray ray = new Ray(puntoDeDisparo, camaraprimerapersona.transform.forward);
-        RaycastHit hit;
-
-        GameObject pro;
-        pro = Instantiate(bala, puntoDeDisparo, bala.transform.rotation); // Utiliza Quaternion.identity para una rotación neutral
-        Rigidbody rb = pro.GetComponent<Rigidbody>();
-        rb.AddForce(camaraprimerapersona.transform.forward * 100, ForceMode.Impulse);
-        Destroy(pro, 1);
-
-        if (Physics.Raycast(ray, out hit) && hit.distance < 5)
+        if (contadorBalas != null && contadorBalas.contarbalas > 0)
         {
-            Debug.Log("El rayo tocó al objeto: " + hit.collider.name);
-            if (hit.collider.name.Substring(0, 3) == "Bot")
+            Vector3 puntoDeDisparo = puntaArma.position;
+
+            Ray ray = new Ray(puntoDeDisparo, camaraprimerapersona.transform.forward);
+            RaycastHit hit;
+
+            GameObject pro;
+            pro = Instantiate(bala, puntoDeDisparo, bala.transform.rotation); // Utiliza Quaternion.identity para una rotación neutral
+            Rigidbody rb = pro.GetComponent<Rigidbody>();
+            rb.AddForce(camaraprimerapersona.transform.forward * 100, ForceMode.Impulse);
+            Destroy(pro, 1);
+
+            if (Physics.Raycast(ray, out hit) && hit.distance < 5)
             {
-                GameObject objetoTocado = GameObject.Find(hit.transform.name);
-                controlenemigo scriptObjetoTocado = objetoTocado.GetComponent<controlenemigo>();
-                if (scriptObjetoTocado != null)
+                Debug.Log("El rayo tocó al objeto: " + hit.collider.name);
+                if (hit.collider.name.Substring(0, 3) == "Bot")
                 {
-                    scriptObjetoTocado.recibirDaño();
+                    GameObject objetoTocado = GameObject.Find(hit.transform.name);
+                    controlenemigo scriptObjetoTocado = objetoTocado.GetComponent<controlenemigo>();
+                    if (scriptObjetoTocado != null)
+                    {
+                        scriptObjetoTocado.recibirDaño();
+                    }
                 }
             }
-        }
-            // Reduz la cantidad de balas.
+            // Reducir la cantidad de balas.
             contadorBalas.Decreasecontarbalas();
         }
     }
