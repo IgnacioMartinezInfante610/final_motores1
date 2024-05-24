@@ -15,6 +15,8 @@ public class vidajugador : MonoBehaviour
     public Camera camaraderrota;
     public Camera camaravictoria;
 
+    public AudioSource BotiquinSonido;
+
     private void Start()
     {
         camaraderrota.gameObject.SetActive(false); 
@@ -35,6 +37,7 @@ public class vidajugador : MonoBehaviour
 
     public void aumentarvidabotiquin()
     {
+        BotiquinSonido.Play();
         aumentarVida(25);
     }
 

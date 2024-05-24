@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class destruirmunicion : MonoBehaviour
 {
+    
     private void OnCollisionEnter(Collision collision)
     {
         Debug.Log("tocó al jugador");
@@ -11,9 +12,11 @@ public class destruirmunicion : MonoBehaviour
             if (contarbalas != null)
             {
                 contarbalas.Increasecontarbalas(); // Aumenta el contador de monedas.
+                
             }
 
-            Destroy(gameObject); // Destruye la moneda.
+            Destroy(gameObject);
+
         }
     }
 }

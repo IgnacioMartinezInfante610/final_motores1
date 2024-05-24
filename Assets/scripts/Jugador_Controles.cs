@@ -13,6 +13,7 @@ public class Jugador_Controles : MonoBehaviour
 
     // Añadir referencia al AudioSource
     private AudioSource footstepAudioSource;
+    public AudioSource DisparoBala;
 
     void Start()
     {
@@ -70,6 +71,7 @@ public class Jugador_Controles : MonoBehaviour
         // Verifica si tienes balas antes de disparar.
         if (contadorBalas != null && contadorBalas.contarbalas > 0)
         {
+            DisparoBala.Play();
             Vector3 puntoDeDisparo = puntaArma.position;
 
             Ray ray = new Ray(puntoDeDisparo, camaraprimerapersona.transform.forward);

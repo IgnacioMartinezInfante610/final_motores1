@@ -5,6 +5,7 @@ public class contadorbalas : MonoBehaviour
 {
     public Text balastexto; // Referencia al objeto de texto que mostrará la cantidad de monedas.
     public int contarbalas = 0; // Inicializamos el contador de monedas a 0.
+    public AudioSource Recargar_municion;
 
     // Método para aumentar la cantidad de monedas.
 
@@ -14,6 +15,7 @@ public class contadorbalas : MonoBehaviour
     }
     public void Increasecontarbalas()
     {
+        Recargar_municion.Play();
         contarbalas = contarbalas + 5;
         Updatebalastexto(); // Actualizamos el texto en pantalla.
     }
